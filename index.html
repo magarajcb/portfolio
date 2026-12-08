@@ -115,10 +115,7 @@
   .cert-card p { font-size: 0.9rem; line-height: 1.7; }
   .cert-card p + p { margin-top: 0.35rem; }
 
-  /* RESUME */
-  #resume { background: var(--bg); }
-  .resume-box { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem 2rem; background: var(--bg3); border: 1px solid var(--border); padding: clamp(1.3rem, 4vw, 2.5rem); border-radius: 2px; }
-  .resume-box h2 { margin-bottom: 0; }
+  .resume-link { display: inline-block; margin-top: 1.25rem; padding: 0.6rem 0; color: var(--gold2); text-underline-offset: 0.25em; }
 
   /* CONTACT */
   #contact { background: var(--bg2); }
@@ -153,7 +150,7 @@
   /* FOOTER */
   footer { background: #050505; padding: 1.5rem 6%; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); }
   .foot-logo { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--gold); font-size: 0.95rem; }
-  .foot-link { text-underline-offset: 0.2em; font-size: 0.75rem; color: var(--gray); font-family: 'JetBrains Mono', monospace; }
+  .foot-copyright { font-size: 0.75rem; color: var(--gray); font-family: 'JetBrains Mono', monospace; }
 
   /* ANIMATIONS */
   @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
@@ -191,7 +188,7 @@
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#certifications">Education</a></li>
-    <li><a href="#resume">Résumé</a></li>
+    <li><a href="resume.pdf" download="Maharaj-CB-Resume.pdf" aria-label="Download Resume (PDF)">Resume</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <button class="nav-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-menu"><span></span><span></span><span></span></button>
@@ -337,13 +334,7 @@
         <p>IIT-M Pravartak · GUVI</p>
       </article>
     </div>
-  </div>
-</section>
-
-<section id="resume">
-  <div class="container resume-box">
-    <h2 class="sec-title">Résumé</h2>
-    <a href="resume.pdf" download="Maharaj-CB-Resume.pdf" class="btn-gold">Download Résumé (PDF)</a>
+    <a id="resume" href="resume.pdf" download="Maharaj-CB-Resume.pdf" class="resume-link">Download Resume (PDF)</a>
   </div>
 </section>
 
@@ -382,7 +373,7 @@
 
 <footer>
   <div class="foot-logo">Maharaj C B</div>
-  <a href="https://github.com/magarajcb/portfolio" class="foot-link">Portfolio source on GitHub</a>
+  <p class="foot-copyright">© 2026</p>
 </footer>
 
 <script>

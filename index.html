@@ -55,6 +55,8 @@
   .hero-role { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: var(--gold2); letter-spacing: 0.08em; margin-bottom: 1.2rem; margin-top: 1.25rem; opacity: 0; animation: fadeUp 0.5s 0.3s forwards; }
   .hero-desc { font-size: 1rem; color: var(--text); line-height: 1.75; font-weight: 300; max-width: 520px; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.5s 0.4s forwards; }
   .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.5s 0.5s forwards; }
+  .hero-project-count { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 1.5rem; font-size: 0.9rem; opacity: 0; animation: fadeUp 0.5s 0.6s forwards; }
+  .hero-project-count strong { color: var(--gold2); font: 700 1.35rem 'Syne', sans-serif; }
   .btn-gold { background: var(--gold); color: #0a0a0a; padding: 0.8rem 2rem; border-radius: 2px; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.06em; text-decoration: none; transition: background 0.2s, transform 0.2s; font-family: 'Instrument Sans', sans-serif; border: none; cursor: pointer; }
   .btn-gold:hover { background: var(--gold2); transform: translateY(-2px); }
   .btn-ghost { border: 1px solid rgba(212,168,67,0.4); color: var(--gold); padding: 0.8rem 2rem; border-radius: 2px; font-size: 0.85rem; font-weight: 500; text-decoration: none; transition: all 0.2s; }
@@ -160,7 +162,7 @@
   @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .hero-name, .hero-role, .hero-desc, .hero-btns, .hero-photo-wrap { opacity: 1; animation: none; }
+    .hero-name, .hero-role, .hero-desc, .hero-btns, .hero-project-count, .hero-photo-wrap { opacity: 1; animation: none; }
     .project-card, .contact-card, .btn-gold, .btn-ghost { transition: none; }
   }
 
@@ -211,6 +213,7 @@
         <a href="#experience" class="btn-gold">View Experience</a>
         <a href="#projects" class="btn-ghost">Personal Projects</a>
       </div>
+      <p class="hero-project-count"><strong>8+</strong> <span>Projects built or contributed to</span></p>
     </div>
     <div class="hero-photo-wrap">
       <div class="hero-photo-frame">

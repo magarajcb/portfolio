@@ -115,7 +115,10 @@
   .cert-card p { font-size: 0.9rem; line-height: 1.7; }
   .cert-card p + p { margin-top: 0.35rem; }
 
-  .resume-link { display: inline-block; margin-top: 1.25rem; padding: 0.6rem 0; color: var(--gold2); text-underline-offset: 0.25em; }
+  /* RESUME */
+  #resume { padding-block: clamp(3rem, 7vw, 5rem); }
+  .resume-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+  .resume-row .sec-title { margin: 0; }
 
   /* CONTACT */
   #contact { background: var(--bg2); }
@@ -188,7 +191,7 @@
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#certifications">Education</a></li>
-    <li><a href="resume.pdf" download="Maharaj-CB-Resume.pdf" aria-label="Download Resume (PDF)">Resume</a></li>
+    <li><a href="#resume">Resume</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <button class="nav-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-menu"><span></span><span></span><span></span></button>
@@ -334,7 +337,13 @@
         <p>IIT-M Pravartak · GUVI</p>
       </article>
     </div>
-    <a id="resume" href="resume.pdf" download="Maharaj-CB-Resume.pdf" class="resume-link">Download Resume (PDF)</a>
+  </div>
+</section>
+
+<section id="resume" aria-labelledby="resume-title">
+  <div class="container resume-row">
+    <h2 id="resume-title" class="sec-title">Resume</h2>
+    <a href="resume.pdf" download="Maharaj-CB-Resume.pdf" class="btn-gold">Download PDF</a>
   </div>
 </section>
 

@@ -123,8 +123,14 @@
   /* CONTACT */
   #contact { background: var(--bg2); }
   .contact-wrap { max-width: 900px; }
-  .contact-intro { font-size: 1rem; color: var(--text); line-height: 1.8; font-weight: 300; margin-bottom: 3rem; max-width: 560px; }
-  .contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+  .contact-email { padding: clamp(1.25rem, 4vw, 2rem); margin-bottom: 1rem; background: var(--bg3); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 2px; }
+  .contact-email-address { color: var(--white); font: 700 clamp(1rem, 3vw, 1.4rem) 'Syne', sans-serif; overflow-wrap: anywhere; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+  .contact-actions a, .contact-actions button { padding-inline: 1.2rem; }
+  .contact-copy { background: transparent; font-family: inherit; cursor: pointer; }
+  .contact-status { color: var(--text); font-size: 0.9rem; }
+  .contact-status:not(:empty) { margin-top: 0.75rem; }
+  .contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
   .contact-card {
     display: flex; align-items: center; gap: 1.2rem;
     padding: 1.2rem 1.4rem;
@@ -141,67 +147,8 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 1.1rem;
   }
-  .contact-form {
-  margin-top: 3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 700px;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  padding: 14px 18px;
-  border: 1px solid var(--border);
-  background: var(--bg2);
-  color: var(--white);
-  border-radius: 4px;
-  font-size: 15px;
-  font-family: 'Instrument Sans', sans-serif;
-  outline: none;
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-.contact-form input::placeholder,
-.contact-form textarea::placeholder {
-  color: var(--gray);
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(212,168,67,0.12);
-}
-
-.contact-form textarea {
-  resize: vertical;
-  min-height: 140px;
-}
-
-.contact-form button {
-  align-self: flex-start;
-  border: none;
-  padding: 0.9rem 2.5rem;
-  border-radius: 2px;
-  background: var(--gold);
-  color: #0a0a0a;
-  font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  font-family: 'Instrument Sans', sans-serif;
-  transition: background 0.2s, transform 0.2s;
-}
-
-.contact-form button:hover {
-  background: var(--gold2);
-  transform: translateY(-2px);
-}
   .cc-label { font-size: 0.65rem; color: var(--gold); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.2rem; }
-  .cc-val { font-size: 0.88rem; color: var(--white); font-weight: 500; }
-
-  .form-field { display: grid; gap: 0.35rem; font-size: 0.9rem; }
+  .cc-val { font-size: 0.88rem; color: var(--white); font-weight: 500; overflow-wrap: anywhere; }
 
   /* FOOTER */
   footer { background: #050505; padding: 1.5rem 6%; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); }
@@ -230,6 +177,7 @@
   @media (max-width: 600px) {
     section { padding: 70px 5%; }
     .skills-grid, .projects-grid, .experience-card, .credentials-grid { grid-template-columns: minmax(0, 1fr); }
+    .contact-actions { display: grid; text-align: center; }
   }
 </style>
 </head>
@@ -400,46 +348,34 @@
 </section>
 
 <section id="contact">
-<div class="container">
-  <div class="contact-wrap">
-    <h2 class="sec-title">Contact</h2>
-    <div class="sec-line"></div>
-    <p class="contact-intro">Get in touch about full stack developer opportunities.</p>
+  <div class="container">
+    <div class="contact-wrap">
+      <h2 class="sec-title">Contact</h2>
+      <div class="sec-line"></div>
 
-    <div class="contact-cards">
-      <a href="mailto:cbmaharajcbm@gmail.com" class="contact-card">
-        <div class="cc-icon">📧</div>
-        <div><div class="cc-label">Email</div><div class="cc-val">cbmaharajcbm@gmail.com</div></div>
-      </a>
-      <a href="tel:+917904688970" class="contact-card">
-        <div class="cc-icon">📱</div>
-        <div><div class="cc-label">Phone</div><div class="cc-val">+91 7904688970</div></div>
-      </a>
-      <a href="https://www.linkedin.com/in/maharajcbm" target="_blank" rel="noopener" class="contact-card">
-        <div class="cc-icon">💼</div>
-        <div><div class="cc-label">LinkedIn</div><div class="cc-val">linkedin.com/in/maharajcbm</div></div>
-      </a>
-      <a href="https://github.com/magarajcb" target="_blank" rel="noopener" class="contact-card">
-        <div class="cc-icon">💻</div>
-        <div><div class="cc-label">GitHub</div><div class="cc-val">github.com/magarajcb</div></div>
-      </a>
-      <div class="contact-card">
-        <div class="cc-icon">📍</div>
-        <div><div class="cc-label">Location</div><div class="cc-val">Tamil Nadu, India</div></div>
+      <div class="contact-email">
+        <h3 class="cc-label">Email</h3>
+        <p id="contact-email-address" class="contact-email-address">cbmaharajcbm@gmail.com</p>
+        <div class="contact-actions">
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cbmaharajcbm%40gmail.com" target="_blank" rel="noopener" class="btn-gold">Compose in Gmail</a>
+          <a href="mailto:cbmaharajcbm@gmail.com" class="btn-ghost">Open email app</a>
+          <button id="copy-contact-email" type="button" class="btn-ghost contact-copy" hidden>Copy email address</button>
+        </div>
+        <p id="contact-status" class="contact-status" role="status"></p>
+      </div>
+
+      <div class="contact-cards">
+        <a href="tel:+917904688970" class="contact-card">
+          <div class="cc-icon" aria-hidden="true">📱</div>
+          <div><div class="cc-label">Call</div><div class="cc-val">+91 7904688970</div></div>
+        </a>
+        <a href="https://www.linkedin.com/in/maharajcbm" target="_blank" rel="noopener" class="contact-card">
+          <div class="cc-icon" aria-hidden="true">💼</div>
+          <div><div class="cc-label">LinkedIn</div><div class="cc-val">linkedin.com/in/maharajcbm</div></div>
+        </a>
       </div>
     </div>
-
-    <form class="contact-form" action="https://formsubmit.co/cbmaharajcbm@gmail.com" method="POST">
-      <input type="hidden" name="_captcha" value="false">
-      <label class="form-field">Your name <input type="text" name="name" autocomplete="name" required></label>
-      <label class="form-field">Your email <input type="email" name="email" autocomplete="email" required></label>
-      <label class="form-field">Subject <input type="text" name="subject"></label>
-      <label class="form-field">Message <textarea name="message" rows="6" required></textarea></label>
-      <button type="submit">Send Message</button>
-    </form>
-
   </div>
-</div>
 </section>
 
 </main>
@@ -450,6 +386,21 @@
 </footer>
 
 <script>
+  const copyButton = document.querySelector('#copy-contact-email');
+  if (navigator.clipboard?.writeText) {
+    const emailAddress = document.querySelector('#contact-email-address');
+    const contactStatus = document.querySelector('#contact-status');
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(emailAddress.textContent.trim());
+        contactStatus.textContent = 'Email address copied.';
+      } catch {
+        contactStatus.textContent = 'Select the email address to copy it.';
+      }
+    });
+  }
+
   const menuButton = document.querySelector('.nav-menu');
   const menu = document.querySelector('#main-menu');
 
@@ -484,6 +435,9 @@
     sections.forEach(section => {
       if (section.getBoundingClientRect().top <= 80) currentSection = section.id;
     });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+      currentSection = sections[sections.length - 1].id;
+    }
     navLinks.forEach(link => {
       const active = link.hash === '#' + currentSection;
       link.classList.toggle('active', active);
